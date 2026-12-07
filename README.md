@@ -6,6 +6,7 @@ radio link is encrypted.
 
 ![Exploded view of the handheld](cad/v7/renders/v7_04_exploded_labeled.png)
 
+- **[Website](https://chirp-mic.pages.dev):** Chirp at a glance, with the build guide and how to download it.
 - **[Build your own](docs/build-guide.md):** parts, printing, wiring, assembly.
 - **[Chirp app](app/README.md):** pair the boards, change the button keys and the dongle's screen, brightness and light, and update the firmware.
 - **Latest release:** the app's setup file, the firmware and a zip of the build files, together on the Releases page.
