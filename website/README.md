@@ -39,8 +39,8 @@ A new release needs no update: the site links to whatever GitHub marks as the **
 | Build guide page | `../docs/build-guide.md` (the build script converts it) |
 | Exploded view, app screenshot, wiring diagram | their places in `../cad` and `../docs` |
 | Picture of the closed handheld | `render_handheld.py` draws `src/img/handheld.png` from the CAD model |
-| Download link | `RELEASE_URL` in `build.py`; the file list under it is in `src/index.html` |
+| Download and source code links | `REPO_URL` in `build.py`; the file list under them is in `src/index.html` |
 
 The build stops, rather than publishing something wrong, if a sentence it rewrites in the build guide has changed,
-a link leads nowhere, or the privacy check finds something. The one allowed use of the account name is the release
-link.
+a link leads nowhere, or the privacy check finds something. The only allowed uses of the account name are the links
+to the repository and its latest release.

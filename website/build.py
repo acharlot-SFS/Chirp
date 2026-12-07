@@ -16,7 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "website" / "src"
 DIST = ROOT / "website" / "dist"
-RELEASE_URL = "https://github.com/acharlot-SFS/Chirp/releases/latest"     # the one place the account name shows
+REPO_URL = "https://github.com/acharlot-SFS/Chirp"      # links to these two are the only places the account name shows
+RELEASE_URL = REPO_URL + "/releases/latest"
 
 
 def read(path):
@@ -155,13 +156,17 @@ def private_words():
 
 
 def check_private(folder):
-    """Every file of the site, as text and as UTF-16. The release link is the one allowed use of the account name."""
+    """Every file of the site, as text and as UTF-16. The links to the repository and its latest release are the only
+    allowed uses of the account name."""
     words, paths = private_words()
     problems = []
     for path in sorted(folder.rglob("*")):
         if not path.is_file():
             continue
-        data = path.read_bytes().replace(RELEASE_URL.encode(), b"").lower()
+        data = path.read_bytes()
+        for link in (REPO_URL, RELEASE_URL):                     # allowed only as a link's whole address
+            data = data.replace(f'href="{link}"'.encode(), b"")
+        data = data.lower()
         for word in sorted(words | paths):
             if word.encode() in data or word.encode("utf-16le") in data:
                 problems.append(f"{path.relative_to(folder).as_posix()}: contains {word!r}")
@@ -188,11 +193,12 @@ def main():
     shutil.copyfile(ROOT / "docs/chirp-wiring-diagram-v7.svg", img / "chirp-wiring-diagram-v7.svg")
 
     body, toc = markdown(public_guide())
-    page = read(SRC / "build.html").replace("{{TOC}}", toc).replace("{{GUIDE}}", body)
+    page = swap(read(SRC / "build.html"), "{{REPO_URL}}", REPO_URL, "website/src/build.html")
+    page = page.replace("{{TOC}}", toc).replace("{{GUIDE}}", body)
     (DIST / "build.html").write_text(page, encoding="utf-8")
 
     size = (img / "handheld.png").read_bytes()[16:24]                       # width and height from the PNG header
-    values = {"RELEASE_URL": RELEASE_URL, "HANDHELD_WIDTH": str(int.from_bytes(size[:4], "big")),
+    values = {"REPO_URL": REPO_URL, "RELEASE_URL": RELEASE_URL, "HANDHELD_WIDTH": str(int.from_bytes(size[:4], "big")),
               "HANDHELD_HEIGHT": str(int.from_bytes(size[4:], "big"))}
     page = read(SRC / "index.html")
     for key, value in values.items():
