@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>Chirp</title>
+  <!-- The sister of Nova Voice's mark: a dark disc, its ring, and one flat colour. Inside the ring a beak open
+       mid-chirp, seen head on; its two halves are also the handheld's two buttons. -->
+  <circle cx="24" cy="24" r="24" fill="#1b1b20"/>
+  <circle cx="24" cy="24" r="15" fill="none" stroke="#FFC247" stroke-width="3.5"/>
+  <g fill="#FFC247" stroke="#FFC247" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M16,22.5 Q21,15.5 24,15 Q27,15.5 32,22.5 Q24,20 16,22.5 Z"/>
+    <path d="M19,26 Q24,28 29,26 Q26,30.5 24,32 Q22,30.5 19,26 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+# Target: LILYGO T-Dongle-S3 (ESP32-S3, 16 MB flash, no PSRAM)
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_SINGLE_APP=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_TASK_WDT_EN=n
+
+# USB audio: microphone only, 16 kHz mono 16-bit (what dictation software needs).
+# "AS_PART" lets us supply our own TinyUSB config and descriptors, so the audio
+# function can sit beside a keyboard (HID) and a serial log port (CDC).
+CONFIG_USB_DEVICE_UAC_AS_PART=y
+CONFIG_UAC_SPEAKER_CHANNEL_NUM=0
+CONFIG_UAC_MIC_CHANNEL_NUM=1
+CONFIG_UAC_SAMPLE_RATE=16000
+CONFIG_UAC_BIT_RESOLUTION_16=y
+CONFIG_UAC_MIC_INTERVAL_MS=10

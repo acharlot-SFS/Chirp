@@ -1,0 +1,13 @@
+# Target: Adafruit ESP32-S3 Feather (5323: 8 MB flash, no PSRAM; 5477: 4 MB flash + 2 MB PSRAM).
+# 4 MB is set so one build runs on either; PSRAM is not used.
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_SINGLE_APP=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+# 1 ms ticks. At the default 100 Hz a 5 ms delay rounds down to zero ticks and the button loop never yields.
+CONFIG_FREERTOS_HZ=1000
+
+# Console on the chip's built-in USB Serial/JTAG port (the Feather's USB-C connector).
+# Deliberately NOT TinyUSB: while the chip runs this, esptool can reset it into the
+# bootloader by itself, so re-flashing works through the case's USB slot, with no BOOT button.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y

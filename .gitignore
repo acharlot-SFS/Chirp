@@ -1,0 +1,14 @@
+private/
+
+# Personal paperwork: never publish
+docs/receipts/
+
+# FreeCAD backups
+*.FCBak
+*.FCStd1
+
+# Secrets, logs and local tool settings
+.env
+.env.*
+*.log
+.claude/

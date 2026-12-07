@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chirp: a wireless dictation mic you can build</title>
+<meta name="description" content="A small wireless push-to-talk microphone for dictation. 3D print the case, solder a few wires, and your computer sees an ordinary USB microphone and keyboard.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32">Chirp</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#app">The app</a>
+      <a href="build.html">Build guide</a>
+      <a href="#downloads">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap two">
+    <div>
+      <h1>A wireless dictation mic you can build</h1>
+      <p class="lead">Chirp is a small handheld with two buttons. Hold the top one while you speak, and your dictation app types what you said.</p>
+      <p class="actions">
+        <a class="button primary" href="build.html">Build one</a>
+        <a class="button" href="#downloads">Download</a>
+      </p>
+      <p class="fine">About $53 in parts, plus filament and shipping.</p>
+    </div>
+    <figure class="product">
+      <img src="img/handheld.png" width="{{HANDHELD_WIDTH}}" height="{{HANDHELD_HEIGHT}}" alt="The assembled Chirp handheld: a small closed case with a microphone hole near the top, two red buttons on the front and a USB-C port at the bottom.">
+      <figcaption>The assembled handheld, rendered from the CAD model</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Two pieces: a handheld you talk into, and a USB stick in the computer.</p>
+    <ol class="chain">
+      <li class="card"><h3>Handheld</h3><p>Microphone, two buttons and a rechargeable battery in a 3D-printed case, 36 &times; 80 &times; 24.4&nbsp;mm.</p></li>
+      <li class="link"><span>paired, encrypted radio</span></li>
+      <li class="card"><h3>Dongle</h3><p>A LILYGO T-Dongle-S3 in a USB-A port, with a little screen and a status light.</p></li>
+      <li class="link"><span>USB</span></li>
+      <li class="card"><h3>Your computer</h3><p>Sees an ordinary USB microphone and keyboard, so any dictation app that can use them will work.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>What you get</h2>
+    <div class="grid">
+      <div class="card"><h3>Two buttons</h3><p>The upper one is push-to-talk (<kbd>Win</kbd> + <kbd>Alt</kbd> out of the box), the lower one is <kbd>Enter</kbd>. Either can send any key combination, held or tapped.</p></div>
+      <div class="card"><h3>Sound only while you hold</h3><p>The handheld sends audio only while the upper button is physically held down.</p></div>
+      <div class="card"><h3>A private link</h3><p>Handheld and dongle are paired. Everything between them is encrypted, and forged or replayed packets are ignored.</p></div>
+      <div class="card"><h3>A screen on the dongle</h3><p>The Chirp mark turning in 3D, with the handheld's battery level beside it.</p></div>
+      <div class="card"><h3>Settings that travel</h3><p>Keys, screen and light are saved on the dongle, so they work on any computer you plug it into.</p></div>
+      <div class="card"><h3>Printable</h3><p>The case is designed to print without supports. The CAD model and its script come with it, with every size a named setting.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="app">
+  <div class="wrap two">
+    <div>
+      <h2>The Chirp app</h2>
+      <p>One window on Windows to set the handheld up and keep it current. It is light or dark to match Windows.</p>
+      <ul>
+        <li>Choose which keys each button sends: type them, pick them, or press <b>Record</b>.</li>
+        <li>Set the dongle's screen, brightness and status light.</li>
+        <li>Pair the handheld and the dongle over USB, once.</li>
+        <li>Install firmware on both boards. It checks which board it is talking to first.</li>
+      </ul>
+      <p class="fine">You need the app to install the firmware the easy way and to pair. After that, Chirp works without it.</p>
+    </div>
+    <figure class="shot">
+      <img src="img/app.png" width="737" height="579" alt="The Chirp app showing the button keys, the dongle's screen options and the handheld's battery at 85 percent.">
+    </figure>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>Build one</h2>
+    <p class="sub">You need a 3D printer, a soldering iron and an evening or two.</p>
+    <figure class="plate">
+      <img src="img/exploded.png" width="1214" height="820" alt="Exploded view of the Chirp handheld: front shell, microphone board, two button caps, two switches on a carrier, the Feather board, slide switch, battery and back shell.">
+    </figure>
+    <ol class="steps">
+      <li class="card"><h3>Buy the parts</h3><p>An Adafruit ESP32-S3 Feather, microphone and battery, a LILYGO dongle, three switches and four screws.</p></li>
+      <li class="card"><h3>Print the case</h3><p>Five pieces from four files, in PLA or PETG.</p></li>
+      <li class="card"><h3>Solder the wires</h3><p>Thin wire straight to the pads, following the wiring diagram.</p></li>
+      <li class="card"><h3>Install and pair</h3><p>The app puts the firmware on both boards and pairs them.</p></li>
+      <li class="card"><h3>Close it up</h3><p>Foam, caps, carrier, lid, four screws. It is a tight fit.</p></li>
+    </ol>
+    <p class="actions"><a class="button primary" href="build.html">Read the build guide</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Good to know first</h2>
+    <ul class="limits">
+      <li>Chirp is a do-it-yourself project, not a product you can buy.</li>
+      <li>The radio link can still be jammed, and someone holding one of your boards can read its key. No security specialist has reviewed it.</li>
+      <li>Range and battery life have not been measured. Expect hours rather than days, and switch it off when you are done.</li>
+      <li>The app is for Windows and has been used on one PC.</li>
+      <li>Installing firmware with the app on boards straight out of the box has not been tried.</li>
+      <li>The button click can be heard in the recording, and the dongle shows no charging indicator.</li>
+      <li>The dongle uses test USB IDs: fine for your own use, not for selling.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="downloads" class="soft">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="sub">Everything is on Chirp's latest release page on GitHub. You do not need a GitHub account.</p>
+    <p class="actions"><a class="button primary" href="{{RELEASE_URL}}">Open the latest release on GitHub</a></p>
+
+    <ol class="walk">
+      <li><b>Open the latest release</b> with the button above.</li>
+      <li>Under the release notes, find <b>Assets</b>. If you see no list of files, click <b>Assets</b> to open it.</li>
+      <li>Click a file name to download it:</li>
+    </ol>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>File</th><th>What it is</th><th>Do you need it?</th></tr></thead>
+        <tbody>
+          <tr><td><code>Chirp-Setup-&hellip;.exe</code></td><td>The Windows app, with the firmware inside</td><td><b>Yes</b></td></tr>
+          <tr><td><code>Chirp-build-&hellip;.zip</code></td><td>Build guide, wiring diagram, print files and CAD model</td><td><b>Yes</b>, to build one</td></tr>
+          <tr><td><code>chirp-firmware.zip</code></td><td>The firmware on its own</td><td>Only to flash the boards by hand</td></tr>
+          <tr><td><code>Chirp-Setup-&hellip;.exe.sha256</code></td><td>A checksum for the setup</td><td>Optional</td></tr>
+          <tr><td><code>THIRD-PARTY-NOTICES.txt</code></td><td>Licences of other people's software inside Chirp</td><td>No</td></tr>
+          <tr><td><code>Source code (zip)</code> and <code>(tar.gz)</code></td><td>Added by GitHub to every release</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="walk" start="4">
+      <li><b>Install the app:</b> run the setup file and press <b>Install</b>. It is not code-signed, so Windows may warn you: choose <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li><b>Print and build:</b> unzip the build files. The print files are in <code>cad/v7/stl</code>. Then follow the <a href="build.html">build guide</a>.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Chirp. Code: MIT licence. Case design, pictures and documentation: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<br>
+    Product and company names belong to their owners; none of them endorse this project.</p>
+  </div>
+</footer>
+</body>
+</html>
