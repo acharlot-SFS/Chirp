@@ -73,6 +73,14 @@ figure { margin: 0; }
 #downloads table { min-width: 520px; }
 #downloads td code { white-space: nowrap; }
 
+/* the pointer to Nova, the sister project */
+.sister { display: flex; align-items: center; gap: 16px; margin-top: 32px; color: var(--text); text-decoration: none; }
+.sister:hover { border-color: var(--amber-deep); }
+.sister svg { width: 30px; height: 30px; flex: none; fill: none; stroke: var(--link); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sister span { color: var(--muted); font-size: .92rem; }
+.sister b { display: block; color: var(--text); font-size: 1rem; }
+.sister em { margin-left: auto; font-style: normal; font-weight: 600; color: var(--link); white-space: nowrap; }
+
 footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .88rem; }
 .notfound { padding-top: 80px; padding-bottom: 120px; }
 
@@ -114,4 +122,6 @@ pre code { background: none; border: 0; padding: 0; color: inherit; overflow-wra
   #downloads tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
   #downloads td { border: 0; padding: 0; }
   #downloads td:last-child::before { content: "Need it? "; color: var(--muted); }
+  .sister { flex-wrap: wrap; }
+  .sister em { margin-left: 0; width: 100%; }
 }
